@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- WinExe: no abre consola al usarse desde un acceso directo -->
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>AccSwitch</AssemblyName>
+    <RootNamespace>AccountSwitcher.Cli</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
+
+    <!-- Mínimo consumo: arranca en milisegundos, hace el cambio y se cierra -->
+    <PublishAot>true</PublishAot>
+    <OptimizationPreference>Size</OptimizationPreference>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <StackTraceSupport>false</StackTraceSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AccountSwitcher.Core\AccountSwitcher.Core.csproj" />
+  </ItemGroup>
+
+</Project>

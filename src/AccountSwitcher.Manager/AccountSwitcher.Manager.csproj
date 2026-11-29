@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>AccountSwitcher</AssemblyName>
+    <RootNamespace>AccountSwitcher.Manager</RootNamespace>
+    <!-- Icono del .exe (Explorador, menú Inicio, barra de tareas) -->
+    <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
+    <!-- Se abre solo para configurar y se cierra del todo: no queda residente -->
+
+    <!-- El CLI (Native AOT) es independiente y el Manager no: se permite porque solo se copia, no se usa su código -->
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Icono de la ventana (esquina superior izquierda) -->
+    <Resource Include="..\..\assets\app.ico" Link="app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AccountSwitcher.Core\AccountSwitcher.Core.csproj" />
+    <!-- Compila el CLI antes que el Manager (sin referenciarlo como librería) -->
+    <ProjectReference Include="..\AccountSwitcher.Cli\AccountSwitcher.Cli.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <!-- Copia AccSwitch.exe y sus archivos a la carpeta del Manager -->
+  <Target Name="CopyCli" AfterTargets="Build">
+    <ItemGroup>
+      <CliFiles Include="..\AccountSwitcher.Cli\bin\$(Configuration)\$(TargetFramework)\AccSwitch.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(CliFiles)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

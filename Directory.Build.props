@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <!-- Permite compilar desde Linux/macOS (CI); la app solo funciona en Windows -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Company>AccountSwitcher</Company>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+</Project>

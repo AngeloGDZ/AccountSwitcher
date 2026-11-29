@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "AccountSwitcher.Cli": {
+      "commandName": "Project",
+      "commandLineArgs": "switch steam gazzo673"
+    }
+  }
+}

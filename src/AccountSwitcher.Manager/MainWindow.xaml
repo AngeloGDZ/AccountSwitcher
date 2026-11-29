@@ -1,0 +1,65 @@
+<Window x:Class="AccountSwitcher.Manager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AccountSwitcher" Height="520" Width="820" WindowStartupLocation="CenterScreen"
+        Icon="pack://application:,,,/app.ico">
+    <DockPanel Margin="12">
+        <TextBlock x:Name="StatusText" DockPanel.Dock="Bottom" Margin="0,8,0,0" Foreground="Gray" />
+
+        <TabControl>
+            <!-- ===================== CUENTAS ===================== -->
+            <TabItem Header="Cuentas">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Importar cuentas de Steam" Click="ImportSteam_Click" />
+                        <TextBox x:Name="EpicNameBox" Width="160" Margin="0,0,8,0" VerticalContentAlignment="Center"
+                                 ToolTip="Nombre para la sesión de Epic iniciada ahora" />
+                        <Button Content="Guardar sesión actual de Epic" Click="SaveEpic_Click" />
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Content="Cambiar a esta cuenta" Click="Switch_Click" />
+                        <Button Content="Eliminar" Click="Delete_Click" />
+                    </StackPanel>
+
+                    <DataGrid x:Name="AccountsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              SelectionMode="Single" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Launcher" Binding="{Binding Launcher}" Width="90" />
+                            <DataGridTextColumn Header="Nombre" Binding="{Binding DisplayName}" Width="*" />
+                            <DataGridTextColumn Header="Login" Binding="{Binding Login}" Width="160" />
+                            <DataGridTextColumn Header="Último uso" Binding="{Binding LastUsed, StringFormat=g}" Width="140" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- ===================== JUEGOS ===================== -->
+            <TabItem Header="Juegos">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Buscar juegos instalados" Click="ScanGames_Click" />
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="Cuenta:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <ComboBox x:Name="GameAccountCombo" Width="220" Margin="0,0,8,0" />
+                        <Button Content="Asignar y crear acceso directo" Click="CreateShortcut_Click" />
+                    </StackPanel>
+
+                    <DataGrid x:Name="GamesGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              SelectionMode="Single" HeadersVisibility="Column"
+                              SelectionChanged="GamesGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Launcher" Binding="{Binding Launcher}" Width="90" />
+                            <DataGridTextColumn Header="Juego" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="Id" Binding="{Binding GameId}" Width="160" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- TODO: pestaña Ajustes (rutas manuales, Steam -silent, timeout, idioma) -->
+        </TabControl>
+    </DockPanel>
+</Window>
